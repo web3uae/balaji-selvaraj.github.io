@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balaji Selvaraj — Web3 & QA Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,700;0,9..144,900;1,9..144,200;1,9..144,700&family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#080b10; --surface:#0f1318; --surface2:#171c24; --border:#232b38;
+      --text:#eef2f7; --muted:#6b7a90;
+      --accent:#38bdf8; --accent2:#a78bfa; --accent3:#34d399;
+      --radius:12px; --nav-h:68px;
+      --font-display:'Fraunces',Georgia,serif;
+      --font-body:'Figtree',system-ui,sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:400;line-height:1.6;min-height:100vh;overflow-x:hidden;}
+    body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(56,189,248,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+    nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(8,11,16,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 clamp(1.5rem,5vw,4rem);z-index:100;}
+    .nav-logo{font-family:var(--font-mono);font-size:1rem;font-weight:500;color:var(--accent);text-decoration:none;flex:1;letter-spacing:0.02em;}
+    .nav-logo span{color:var(--muted);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.25s ease;}
+    .nav-links a:hover{color:var(--text);}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .nav-links a.active{color:var(--accent);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+    .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;transition:all 0.3s;}
+    .page{display:none;min-height:calc(100vh - var(--nav-h));padding-top:var(--nav-h);animation:fadeUp 0.5s ease both;}
+    .page.active{display:block;}
+    #page-home.active{display:flex;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    #page-home{flex-direction:column;justify-content:center;align-items:flex-start;min-height:100vh;padding:var(--nav-h) clamp(1.5rem,8vw,8rem) 6rem;position:relative;overflow:hidden;}
+    .hero-glow{position:absolute;right:-5vw;top:50%;transform:translateY(-50%);width:clamp(280px,45vw,600px);aspect-ratio:1;background:radial-gradient(circle at 35% 35%,rgba(56,189,248,0.15) 0%,rgba(167,139,250,0.09) 45%,transparent 70%);filter:blur(70px);pointer-events:none;animation:pulse 9s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:translateY(-50%) scale(1);opacity:.7;}50%{transform:translateY(-50%) scale(1.1);opacity:1;}}
+    .hero-chain{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.6rem;opacity:0;animation:fadeUp 0.5s 0.05s ease both;}
+    .chain-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 10px var(--accent3);animation:blink 2s ease-in-out infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .hero-h1{font-family:var(--font-display);font-size:clamp(3rem,8vw,7.5rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em;margin-bottom:1.6rem;max-width:850px;opacity:0;animation:fadeUp 0.6s 0.15s ease both;}
+    .hero-h1 em{font-style:italic;font-weight:200;color:var(--accent);}
+    .hero-h1 .g{color:var(--accent3);}
+    .hero-sub{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:2.8rem;opacity:0;animation:fadeUp 0.6s 0.3s ease both;}
+    .hero-sub strong{color:var(--text);}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.6s 0.4s ease both;}
+    .badge{font-family:var(--font-mono);font-size:0.7rem;padding:0.35rem 0.85rem;border-radius:999px;letter-spacing:0.05em;border:1px solid;}
+    .bb{color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.07);}
+    .bp{color:var(--accent2);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.07);}
+    .bg{color:var(--accent3);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.07);}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.5s ease both;}
+    .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.8rem;font-family:var(--font-body);font-size:0.9rem;font-weight:600;text-decoration:none;border-radius:var(--radius);cursor:pointer;transition:all 0.25s ease;border:1.5px solid transparent;}
+    .btn-primary{background:var(--accent);color:#080b10;border-color:var(--accent);}
+    .btn-primary:hover{background:transparent;color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 30px rgba(56,189,248,0.25);}
+    .btn-outline{background:transparent;color:var(--text);border-color:var(--border);}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+    .section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,8vw,8rem);position:relative;z-index:1;}
+    .section-label{font-family:var(--font-mono);font-size:0.73rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;}
+    .section-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-0.025em;margin-bottom:1rem;}
+    .section-title em{font-style:italic;font-weight:200;color:var(--accent);}
+    .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:start;margin-top:3.5rem;}
+    .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1.2rem;font-size:1.02rem;}
+    .about-text p strong{color:var(--text);font-weight:600;}
+    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.4rem;transition:all 0.25s;}
+    .stat-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(56,189,248,0.1);}
+    .stat-num{font-family:var(--font-display);font-size:2.6rem;font-weight:900;color:var(--accent);line-height:1;margin-bottom:0.4rem;}
+    .stat-label{font-size:0.82rem;color:var(--muted);}
+    .info-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.75rem;}
+    .info-row{display:flex;gap:1rem;align-items:center;font-size:0.9rem;}
+    .info-key{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;min-width:90px;}
+    .info-val{color:var(--text);font-weight:500;}
+    .exp-list{margin-top:1rem;}
+    .exp-item{display:flex;gap:1.5rem;padding:1.8rem 0;border-bottom:1px solid var(--border);}
+    .exp-item:last-child{border-bottom:none;}
+    .exp-year{font-family:var(--font-mono);font-size:0.75rem;color:var(--accent3);min-width:95px;padding-top:3px;}
+    .exp-role{font-weight:600;font-size:1rem;margin-bottom:0.25rem;}
+    .exp-company{color:var(--accent);font-size:0.88rem;margin-bottom:0.4rem;}
+    .exp-desc{color:var(--muted);font-size:0.88rem;line-height:1.65;}
+    .exp-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.7rem;}
+    .etag{font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:0.18rem 0.5rem;border-radius:4px;letter-spacing:0.04em;}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem;margin-top:3.5rem;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.3s;position:relative;}
+    .card:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 0 1px var(--accent);}
+    .card-icon{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden;}
+    .card:nth-child(1) .card-icon{background:linear-gradient(135deg,#080f1a,#0d1f30);}
+    .card:nth-child(2) .card-icon{background:linear-gradient(135deg,#0d0a1f,#1a1030);}
+    .card:nth-child(3) .card-icon{background:linear-gradient(135deg,#081a12,#0d2a1a);}
+    .card:nth-child(4) .card-icon{background:linear-gradient(135deg,#1a0d0a,#301a10);}
+    .card:nth-child(5) .card-icon{background:linear-gradient(135deg,#0a0d1a,#101530);}
+    .card:nth-child(6) .card-icon{background:linear-gradient(135deg,#0d1a10,#142212);}
+    .card-glow{position:absolute;width:100px;height:100px;border-radius:50%;filter:blur(30px);opacity:0.45;}
+    .card:nth-child(odd) .card-glow{background:var(--accent);}
+    .card:nth-child(even) .card-glow{background:var(--accent2);}
+    .card-body{padding:1.4rem;}
+    .card-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.8rem;}
+    .tag{font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:0.18rem 0.55rem;border-radius:4px;letter-spacing:0.04em;}
+    .card-name{font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em;}
+    .card-desc{color:var(--muted);font-size:0.88rem;line-height:1.6;}
+    .skills-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;margin-top:3.5rem;align-items:start;}
+    .skill-group{margin-bottom:2.5rem;}
+    .skill-group-title{font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.2rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border);}
+    .skill-bar-item{margin-bottom:1rem;}
+    .skill-bar-header{display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.88rem;}
+    .skill-bar-name{font-weight:500;}
+    .skill-bar-pct{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);}
+    .skill-bar-track{height:3px;background:var(--surface2);border-radius:4px;overflow:hidden;}
+    .skill-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:0.65rem;}
+    .skill-tag{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0.5rem 1rem;font-size:0.86rem;font-weight:500;transition:all 0.2s;cursor:default;}
+    .skill-tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,0.06);transform:translateY(-2px);}
+    .skill-tag.hot{border-color:rgba(56,189,248,0.35);color:var(--accent);}
+    .skill-tag.purple{border-color:rgba(167,139,250,0.35);color:var(--accent2);}
+    .skill-tag.green{border-color:rgba(52,211,153,0.35);color:var(--accent3);}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start;margin-top:3.5rem;}
+    .contact-info p{color:var(--muted);line-height:1.8;font-size:1.02rem;margin-bottom:2rem;}
+    .contact-links{display:flex;flex-direction:column;gap:0.9rem;}
+    .contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:all 0.25s;}
+    .contact-link:hover{border-color:var(--accent);transform:translateX(5px);background:rgba(56,189,248,0.05);}
+    .contact-link-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border-radius:8px;font-size:1rem;flex-shrink:0;}
+    .contact-link-text{flex:1;}
+    .contact-link-label{font-size:0.72rem;color:var(--muted);margin-bottom:0.1rem;}
+    .contact-link-value{font-size:0.92rem;font-weight:500;}
+    .contact-form{display:flex;flex-direction:column;gap:1.1rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+    .form-group{display:flex;flex-direction:column;gap:0.45rem;}
+    .form-label{font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
+    .form-input,.form-textarea{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0.82rem 1rem;color:var(--text);font-family:var(--font-body);font-size:0.93rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s;resize:none;width:100%;}
+    .form-input:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,0.1);}
+    .form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
+    .form-textarea{min-height:125px;}
+    .form-btn{align-self:flex-start;background:var(--accent);color:#080b10;border:1.5px solid var(--accent);border-radius:var(--radius);padding:0.85rem 2rem;font-family:var(--font-body);font-size:0.93rem;font-weight:700;cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem;}
+    .form-btn:hover{background:transparent;color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 28px rgba(56,189,248,0.25);}
+    .form-success{display:none;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius);padding:1rem 1.3rem;color:var(--accent3);font-size:0.9rem;}
+    footer{padding:2rem clamp(1.5rem,8vw,8rem);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;position:relative;z-index:1;}
+    .footer-text{font-size:0.83rem;color:var(--muted);}
+    .footer-text span{color:var(--accent);}
+    .footer-mono{font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.06em;}
+    @media(max-width:900px){.about-grid,.skills-layout,.contact-layout{grid-template-columns:1fr;gap:2.5rem;}}
+    @media(max-width:700px){
+      .nav-links{display:none;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1.3rem;}
+      .nav-links.open{display:flex;}
+      .nav-toggle{display:block;}
+      .form-row{grid-template-columns:1fr;}
+      .about-stats{grid-template-columns:1fr 1fr;}
+      footer{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" onclick="navigate('home');return false;">balaji<span>.dev</span></a>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="navigate('home');return false;"    data-page="home">Home</a></li>
+    <li><a href="#" onclick="navigate('about');return false;"   data-page="about">About</a></li>
+    <li><a href="#" onclick="navigate('web3');return false;"    data-page="web3">Web3</a></li>
+    <li><a href="#" onclick="navigate('qa');return false;"      data-page="qa">QA</a></li>
+    <li><a href="#" onclick="navigate('skills');return false;"  data-page="skills">Skills</a></li>
+    <li><a href="#" onclick="navigate('contact');return false;" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="hero-glow"></div>
+  <div class="hero-chain"><div class="chain-dot"></div>Open to opportunities · Dubai, UAE</div>
+  <h1 class="hero-h1">Blockchain<br><em>enthusiast</em><br>&amp; <span class="g">QA tester.</span></h1>
+  <p class="hero-sub">Hi, I'm <strong>Balaji Selvaraj</strong> — a Web3 enthusiast with <strong>7+ years</strong> in the crypto ecosystem and a detail-oriented QA engineer with multi-platform testing expertise.</p>
+  <div class="hero-badges">
+    <span class="badge bb">⛓ DeFi &amp; Tokenomics</span>
+    <span class="badge bp">📝 Solidity / ERC20</span>
+    <span class="badge bg">🔍 QA Testing</span>
+    <span class="badge bb">🌐 Web3 &amp; dApps</span>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" onclick="navigate('web3');return false;">Explore my work →</a>
+    <a class="btn btn-outline"  onclick="navigate('contact');return false;">Get in touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+  <div class="section">
+    <p class="section-label">// About me</p>
+    <h2 class="section-title">Where <em>blockchain</em><br>meets quality.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Balaji Selvaraj</strong>, a blockchain enthusiast and QA professional based in <strong>Dubai</strong>. My crypto journey began in 2018, and since then I've been deeply involved in token presales, DeFi protocols, staking platforms, and smart contract fundamentals.</p>
+        <p>Alongside my Web3 passion, I bring <strong>hands-on QA testing experience</strong> across Android, iOS, web, smart TV, and tablet — with a sharp focus on payment flows, wallet &amp; loyalty features, and multi-country localisation testing.</p>
+        <p>I'm a self-driven learner with strong analytical thinking, passionate about building <strong>secure, scalable Web3 infrastructure</strong> and ensuring product quality from the ground up.</p>
+        <div class="info-list">
+          <div class="info-row"><span class="info-key">Location</span><span class="info-val">Al Karama, Dubai, UAE</span></div>
+          <div class="info-row"><span class="info-key">Email</span><span class="info-val">balajivais95@outlook.com</span></div>
+          <div class="info-row"><span class="info-key">Phone</span><span class="info-val">+971 50 537 5241</span></div>
+          <div class="info-row"><span class="info-key">Education</span><span class="info-val">BE – Electronics &amp; Communication</span></div>
+          <div class="info-row"><span class="info-key">Languages</span><span class="info-val">Tamil · English · Telugu · Hindi</span></div>
+          <div class="info-row"><span class="info-key">Nationality</span><span class="info-val">Indian</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">7+</div><div class="stat-label">Years in crypto ecosystem</div></div>
+          <div class="stat-card"><div class="stat-num">2018</div><div class="stat-label">Started in Web3</div></div>
+          <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Platforms tested</div></div>
+          <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Languages spoken</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3.5rem">
+      <p class="section-label">// Experience</p>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-year">2018 – Present</div>
+          <div>
+            <div class="exp-role">Web3 &amp; Blockchain Enthusiast</div>
+            <div class="exp-company">Independent / Self-directed</div>
+            <div class="exp-desc">Active in token presales, airdrops, and early-stage crypto projects. Staking on reward-based ecosystems, analysis of tokenomics models and vesting schedules. Hands-on with DeFi protocols, DEX platforms, on-chain transactions, and smart contract demos.</div>
+            <div class="exp-tags"><span class="etag">DeFi</span><span class="etag">Staking</span><span class="etag">Tokenomics</span><span class="etag">MetaMask</span><span class="etag">Etherscan</span><span class="etag">ERC20</span><span class="etag">Solidity</span></div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-year">Ongoing</div>
+          <div>
+            <div class="exp-role">Freelance QA Tester</div>
+            <div class="exp-company">Various Clients</div>
+            <div class="exp-desc">QA testing across Android, iOS, web, smart TV, and tablet platforms. Functional, regression, exploratory, usability, in-store, performance, and visual testing. Specialised in payment flows, wallet &amp; loyalty features, and multi-country localised testing.</div>
+            <div class="exp-tags"><span class="etag">Android</span><span class="etag">iOS</span><span class="etag">Web</span><span class="etag">Smart TV</span><span class="etag">Payment Testing</span><span class="etag">Regression</span><span class="etag">Localisation</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p class="footer-text">Balaji Selvaraj <span>·</span> Dubai, UAE</p><p class="footer-mono">© 2026</p></footer>
+</section>
+
+<!-- WEB3 -->
+<section class="page" id="page-web3">
+  <div class="section">
+    <p class="section-label">// Web3 &amp; Blockchain</p>
+    <h2 class="section-title">Building in<br><em>the on-chain world.</em></h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="top:20%;left:20%"></div>🪙</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">ERC20</span><span class="tag">Solidity</span><span class="tag">Remix IDE</span></div>
+          <div class="card-name">ERC20 Token Demo</div>
+          <p class="card-desc">Built and deployed a custom ERC20 token on a test network using Solidity. Implemented minting, burning, and ownership controls following audit-ready practices.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="bottom:20%;right:20%"></div>⚡</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">Staking</span><span class="tag">Reward Logic</span><span class="tag">Solidity</span></div>
+          <div class="card-name">Staking Contract</div>
+          <p class="card-desc">Designed a staking smart contract with reward distribution logic, vesting schedules, and time-locked withdrawals. Focus on gas efficiency and security fundamentals.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="top:30%;right:25%"></div>📊</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">DeFi</span><span class="tag">Tokenomics</span><span class="tag">Analysis</span></div>
+          <div class="card-name">Tokenomics Research</div>
+          <p class="card-desc">In-depth analysis of tokenomics models across multiple DeFi projects. Evaluated reward mechanisms, inflation schedules, and long-term sustainability of protocols.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="bottom:25%;left:20%"></div>🦊</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">MetaMask</span><span class="tag">Etherscan</span><span class="tag">DEX</span></div>
+          <div class="card-name">Web3 Ecosystem Practice</div>
+          <p class="card-desc">Active participant in on-chain transactions, DEX swaps, and liquidity pool interactions. Proficient with MetaMask, Etherscan, and multi-chain wallet management.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="top:40%;left:30%"></div>🔒</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">Security</span><span class="tag">Audit Practices</span><span class="tag">Solidity</span></div>
+          <div class="card-name">Smart Contract Security</div>
+          <p class="card-desc">Studying smart contract vulnerabilities — reentrancy, integer overflows, and access control issues — and applying best practices to write audit-ready contracts.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><div class="card-glow" style="bottom:30%;right:25%"></div>🔍</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">QA</span><span class="tag">Web3 Apps</span><span class="tag">Testing</span></div>
+          <div class="card-name">Web3 dApp QA Testing</div>
+          <p class="card-desc">Bringing QA expertise to Web3 — testing wallet integrations, transaction flows, smart contract interactions, and UI consistency across decentralised applications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p class="footer-text">Balaji Selvaraj <span>·</span> Dubai, UAE</p><p class="footer-mono">© 2026</p></footer>
+</section>
+
+<!-- QA -->
+<section class="page" id="page-qa">
+  <div class="section">
+    <p class="section-label">// QA Testing</p>
+    <h2 class="section-title">Quality is<br><em>not an accident.</em></h2>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 2.2rem;margin-top:3rem;max-width:820px;border-left:3px solid var(--accent3);">
+      <p style="color:var(--text);font-size:1.05rem;line-height:1.85;">
+        Detail-oriented freelance QA tester on <strong style="color:var(--accent);">uTest</strong> with experience across
+        <strong>mobile, web, smart TV, and tablet</strong> platforms. I have worked on functional, regression, exploratory,
+        usability, in-store, performance, and visual testing across industries including
+        <strong style="color:var(--accent2);">eCommerce, fintech, healthcare, AI/ML, and media streaming</strong>.
+      </p>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-top:1rem;">
+        I specialise in payment flows, in-store purchase and return validation, wallet and loyalty features, and
+        multi-country localised testing. Passionate about quality, I focus on identifying critical and edge-case
+        issues to improve product stability and user experience.
+      </p>
+    </div>
+
+    <div style="margin-top:3.5rem;">
+      <p class="section-label">// Testing expertise</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;margin-top:1.5rem;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">⚙️</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">Functional Testing</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Validating features behave exactly as specified, end-to-end, across all user flows.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">🔁</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">Regression Testing</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Ensuring new releases don't break existing functionality across product versions.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">🧭</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">Exploratory Testing</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Uncovering edge cases and unexpected behaviours through unscripted, creative testing.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">🛒</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">In-Store Testing</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Purchase, return, and loyalty flow validation in real retail and in-app store environments.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">👁️</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">Usability &amp; Visual</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Assessing UI consistency, accessibility, and pixel-level visual fidelity across devices.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:1.8rem;margin-bottom:0.8rem;">⚡</div>
+          <div style="font-weight:600;margin-bottom:0.4rem;">Performance Testing</div>
+          <div style="color:var(--muted);font-size:0.86rem;line-height:1.6;">Identifying load bottlenecks, slow responses, and stability issues under real-world conditions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem;">
+      <p class="section-label">// Industries tested</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;">
+        <div style="background:var(--surface);border:1px solid rgba(56,189,248,0.3);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">🛍️</span>
+          <div><div style="font-weight:600;font-size:0.95rem;">eCommerce</div><div style="color:var(--muted);font-size:0.8rem;">Checkout, returns, loyalty</div></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">💳</span>
+          <div><div style="font-weight:600;font-size:0.95rem;">Fintech</div><div style="color:var(--muted);font-size:0.8rem;">Payment flows, wallets</div></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">🏥</span>
+          <div><div style="font-weight:600;font-size:0.95rem;">Healthcare</div><div style="color:var(--muted);font-size:0.8rem;">Data accuracy, compliance</div></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(56,189,248,0.3);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">🤖</span>
+          <div><div style="font-weight:600;font-size:0.95rem;">AI / ML</div><div style="color:var(--muted);font-size:0.8rem;">Model output, edge cases</div></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.3);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">📺</span>
+          <div><div style="font-weight:600;font-size:0.95rem;">Media Streaming</div><div style="color:var(--muted);font-size:0.8rem;">Smart TV, playback, UX</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;flex-wrap:wrap;">
+      <div>
+        <p class="section-label">// Platforms</p>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;margin-top:1.2rem;">
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);"><span>📱</span><span style="font-weight:500;">Android</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);"><span>🍎</span><span style="font-weight:500;">iOS</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);"><span>🌐</span><span style="font-weight:500;">Web (Cross-browser)</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);"><span>📺</span><span style="font-weight:500;">Smart TV</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);"><span>💻</span><span style="font-weight:500;">Tablet</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">// Specialisms</p>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;margin-top:1.2rem;">
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid rgba(56,189,248,0.25);border-radius:var(--radius);"><span>💰</span><span style="font-weight:500;color:var(--accent);">Payment Flow Validation</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid rgba(56,189,248,0.25);border-radius:var(--radius);"><span>🔄</span><span style="font-weight:500;color:var(--accent);">In-Store Purchase &amp; Returns</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid rgba(167,139,250,0.25);border-radius:var(--radius);"><span>👛</span><span style="font-weight:500;color:var(--accent2);">Wallet &amp; Loyalty Features</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);"><span>🌍</span><span style="font-weight:500;color:var(--accent3);">Multi-Country Localisation</span></div>
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1.1rem;background:var(--surface);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);"><span>🔍</span><span style="font-weight:500;color:var(--accent3);">Critical &amp; Edge-Case Bugs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem;background:linear-gradient(135deg,rgba(56,189,248,0.06),rgba(167,139,250,0.06));border:1px solid var(--border);border-radius:var(--radius);padding:2rem 2.2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+      <div style="font-size:2.5rem;">🏅</div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;">Active on</div>
+        <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;">uTest Platform</div>
+        <div style="color:var(--muted);font-size:0.9rem;margin-top:0.3rem;">Crowdsourced QA testing — real devices, real conditions, real bugs.</div>
+      </div>
+      <div style="margin-left:auto;">
+        <a class="btn btn-outline" onclick="navigate('contact');return false;">Work with me →</a>
+      </div>
+    </div>
+  </div>
+  <footer><p class="footer-text">Balaji Selvaraj <span>·</span> Dubai, UAE</p><p class="footer-mono">© 2026</p></footer>
+</section>
+
+<!-- SKILLS -->
+<section class="page" id="page-skills">
+  <div class="section">
+    <p class="section-label">// Skills</p>
+    <h2 class="section-title">Tools &amp;<br><em>expertise.</em></h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group">
+          <p class="skill-group-title">Blockchain &amp; Web3</p>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">DeFi &amp; Tokenomics</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Staking &amp; Reward Systems</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">ERC20 Token Standard</span><span class="skill-bar-pct">75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="75"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Solidity (Smart Contracts)</span><span class="skill-bar-pct">55%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="55"></div></div></div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">QA Testing</p>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Functional &amp; Regression Testing</span><span class="skill-bar-pct">92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="92"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Payment &amp; Wallet Testing</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="88"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Mobile (Android / iOS)</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Exploratory Testing</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group">
+          <p class="skill-group-title">Blockchain tools</p>
+          <div class="tag-cloud">
+            <span class="skill-tag hot">MetaMask</span>
+            <span class="skill-tag hot">Etherscan</span>
+            <span class="skill-tag hot">Remix IDE</span>
+            <span class="skill-tag purple">Hardhat</span>
+            <span class="skill-tag">DEX Platforms</span>
+            <span class="skill-tag hot">ERC20</span>
+            <span class="skill-tag purple">Solidity</span>
+            <span class="skill-tag">DeFi Protocols</span>
+            <span class="skill-tag green">On-chain Txns</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:2rem">
+          <p class="skill-group-title">QA &amp; Technical</p>
+          <div class="tag-cloud">
+            <span class="skill-tag hot">Android Testing</span>
+            <span class="skill-tag hot">iOS Testing</span>
+            <span class="skill-tag green">Smart TV</span>
+            <span class="skill-tag">Web Testing</span>
+            <span class="skill-tag hot">Payment Flows</span>
+            <span class="skill-tag purple">Localisation QA</span>
+            <span class="skill-tag">MS Excel (Advanced)</span>
+            <span class="skill-tag">C / C++</span>
+            <span class="skill-tag">Core Java</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p class="footer-text">Balaji Selvaraj <span>·</span> Dubai, UAE</p><p class="footer-mono">© 2026</p></footer>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="page-contact">
+  <div class="section">
+    <p class="section-label">// Contact</p>
+    <h2 class="section-title">Let's connect<br><em>&amp; collaborate.</em></h2>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>I'm open to Web3 roles, QA positions, and collaborative projects in the blockchain space. Based in Dubai and available for both remote and on-site opportunities. I reply within 24 hours.</p>
+        <div class="contact-links">
+          <a href="mailto:balajivais95@outlook.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-text"><div class="contact-link-label">Email</div><div class="contact-link-value">balajivais95@outlook.com</div></div>
+          </a>
+          <a href="tel:+971505375241" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            <div class="contact-link-text"><div class="contact-link-label">Phone</div><div class="contact-link-value">+971 50 537 5241</div></div>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">📍</div>
+            <div class="contact-link-text"><div class="contact-link-label">Location</div><div class="contact-link-value">Al Karama, Dubai, UAE</div></div>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-text"><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">Add your LinkedIn URL →</div></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Name</label><input class="form-input" type="text" placeholder="Your name" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@email.com" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Subject</label><input class="form-input" type="text" placeholder="Web3 role / QA project / other" /></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell me about the opportunity…"></textarea></div>
+          <button class="form-btn" onclick="submitForm()">Send message ✦</button>
+          <div class="form-success" id="form-success">✅ Message sent! Balaji will get back to you shortly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p class="footer-text">Balaji Selvaraj <span>·</span> Dubai, UAE</p><p class="footer-mono">© 2026</p></footer>
+</section>
+
+<script>
+  function navigate(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    const t=document.getElementById('page-'+page);
+    if(t){t.classList.add('active');window.scrollTo(0,0);}
+    const al=document.querySelector('[data-page="'+page+'"]');
+    if(al)al.classList.add('active');
+    document.getElementById('nav-links').classList.remove('open');
+    if(page==='skills')setTimeout(animateBars,200);
+  }
+  function toggleMenu(){document.getElementById('nav-links').classList.toggle('open');}
+  function animateBars(){document.querySelectorAll('.skill-bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});}
+  function submitForm(){
+    const inputs=document.querySelectorAll('.form-input,.form-textarea');
+    let ok=true;
+    inputs.forEach(i=>{if(!i.value.trim()){i.style.borderColor='var(--accent)';ok=false;}else{i.style.borderColor='';}});
+    if(!ok)return;
+    document.getElementById('form-success').style.display='block';
+    inputs.forEach(i=>i.value='');
+    setTimeout(()=>document.getElementById('form-success').style.display='none',5000);
+  }
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+  document.querySelector('[data-page="home"]').classList.add('active');
+</script>
+</body>
+</html>
